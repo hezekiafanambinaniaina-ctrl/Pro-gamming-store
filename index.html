@@ -17,6 +17,7 @@ h2 { text-align: center; color: #00e5ff; margin-top: 30px; }
 .card { background: #202d42; padding: 18px; border-radius: 12px; margin: 15px 0; text-align: center; }
 .card h3 { margin: 5px; }
 .price { color: #ffd54a; font-size: 21px; font-weight: bold; margin: 15px; }
+input { width: 100%; padding: 13px; margin: 10px 0; border-radius: 8px; border: none; font-size: 16px; }
 button { background: #00cba9; color: #101522; border: none; border-radius: 8px; padding: 13px 25px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; }
 .info { text-align: center; color: #ddd; line-height: 1.6; padding: 15px; }
 footer { text-align: center; padding: 25px; color: #aaa; }
@@ -27,57 +28,96 @@ footer { text-align: center; padding: 25px; color: #aaa; }
 <h1>🎮 PRO GAMMING STORE</h1>
 <p>PUBG UC & FREE FIRE DIAMONDS</p>
 </header>
+
 <div class="container">
+<h2>🆔 Ampidiro ny Player ID</h2>
+<input type="text" id="playerID" placeholder="Soraty eto ny Player ID-nao">
+
 <h2>🔥 PUBG MOBILE UC</h2>
+
 <div class="card">
 <h3>60 UC</h3><div class="price">4 500 Ar</div>
 <button onclick="order('60 UC','4500 Ar')">HANAO</button>
 </div>
+
 <div class="card">
-<h3>325 UC</h3><div class="price">22 100 Ar</div>
-<button onclick="order('325 UC','22100 Ar')">HANAO</button>
+<h3>325 UC</h3><div class="price">23 000 Ar</div>
+<button onclick="order('325 UC','23000 Ar')">HANAO</button>
 </div>
+
 <div class="card">
-<h3>660 UC</h3><div class="price">44 200 Ar</div>
-<button onclick="order('660 UC','44200 Ar')">HANAO</button>
+<h3>385 UC</h3><div class="price">29 000 Ar</div>
+<button onclick="order('385 UC','29000 Ar')">HANAO</button>
 </div>
+
+<div class="card">
+<h3>660 UC</h3><div class="price">44 000 Ar</div>
+<button onclick="order('660 UC','44000 Ar')">HANAO</button>
+</div>
+
+<div class="card">
+<h3>720 UC</h3><div class="price">50 000 Ar</div>
+<button onclick="order('720 UC','50000 Ar')">HANAO</button>
+</div>
+
 <div class="card">
 <h3>1800 UC</h3><div class="price">110 500 Ar</div>
 <button onclick="order('1800 UC','110500 Ar')">HANAO</button>
 </div>
+
 <h2>💎 FREE FIRE DIAMONDS</h2>
+
 <div class="card">
 <h3>100 Diamonds</h3><div class="price">4 000 Ar</div>
 <button onclick="order('100 Diamonds','4000 Ar')">HANAO</button>
 </div>
+
 <div class="card">
 <h3>210 Diamonds</h3><div class="price">8 800 Ar</div>
 <button onclick="order('210 Diamonds','8800 Ar')">HANAO</button>
 </div>
+
 <div class="card">
 <h3>310 Diamonds</h3><div class="price">12 800 Ar</div>
 <button onclick="order('310 Diamonds','12800 Ar')">HANAO</button>
 </div>
+
 <div class="card">
 <h3>520 Diamonds</h3><div class="price">21 000 Ar</div>
 <button onclick="order('520 Diamonds','21000 Ar')">HANAO</button>
 </div>
+
 <div class="info">
 <h3>📲 COMMENT COMMANDER ?</h3>
-<p>1. Choisissez votre pack.</p>
-<p>2. Cliquez sur HANAO.</p>
-<p>3. Envoyez votre commande sur WhatsApp.</p>
+<p>1. Ampidiro ny Player ID.</p>
+<p>2. Safidio ny pack tianao.</p>
+<p>3. Tsindrio HANAO.</p>
+<p>4. Alefaso amin'ny WhatsApp ny commande.</p>
 <p>Merci de votre confiance ! ❤️</p>
 </div>
 </div>
+
 <footer>PRO GAMMING STORE © 2026</footer>
+
 <script>
 function order(pack, price) {
-let message = "Salama, te hanao commande " + pack + " - " + price + " aho. Ity ny Player ID-ko : ";
-let url = "https://wa.me/261385503535?text=" + encodeURIComponent(message);
-window.open(url, "_blank");
+  let id = document.getElementById("playerID").value.trim();
+
+  if (id === "") {
+    alert("Ampidiro aloha ny Player ID-nao!");
+    document.getElementById("playerID").focus();
+    return;
+  }
+
+  let message = "Salama, te hanao commande " +
+    pack + " - " + price +
+    " aho. Player ID-ko : " + id;
+
+  let url = "https://wa.me/261385503535?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
 }
 </script>
 </body>
 </html>
-
